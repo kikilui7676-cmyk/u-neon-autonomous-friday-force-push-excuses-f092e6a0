@@ -1,25 +1,26 @@
-"""Friday force-push excuse: one line, written where the harness looks."""
+"""Emit the Friday force-push excuse as a single-line entry file."""
 
 import os
 from pathlib import Path
 
-# The excuse is assembled from its two beats: the autocomplete that won
-# the race, and the apology that lost it.
-BEATS = (
-    "I autocompleted Friday's force-push to main",
-    "before my apology could generate.",
+EXCUSE = (
+    "At 16:58 Friday I force-pushed main on approval from a table "
+    "I hallucinated; sorry, all 6 checkboxes were already ticked."
 )
 
 
-def excuse() -> str:
-    return " ".join(BEATS)
+def destination() -> Path:
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    folder = Path(configured).expanduser() if configured else Path.cwd()
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / "entry.txt"
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or ".")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(excuse() + "\n", encoding="utf-8")
+def main() -> int:
+    payload = EXCUSE + "\n"
+    destination().write_text(payload, encoding="utf-8", newline="\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
