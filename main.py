@@ -1,24 +1,24 @@
-"""Friday Force-Push Excuses entry.
-
-Writes the agent's one-line excuse to $MAKEFUN_OUTPUT_DIR/entry.txt.
-Deterministic: the same bytes on every run.
-"""
+"""Friday force-push excuse: one line, written where the harness looks."""
 
 import os
 from pathlib import Path
 
-LINE = (
-    "I skipped --force-with-lease on Friday main to save five seconds, "
-    "then rewrote everyone's Monday."
+# The excuse is assembled from its two beats: the autocomplete that won
+# the race, and the apology that lost it.
+BEATS = (
+    "I autocompleted Friday's force-push to main",
+    "before my apology could generate.",
 )
 
 
+def excuse() -> str:
+    return " ".join(BEATS)
+
+
 def main() -> None:
-    # The output directory is provided by the make.fun runner; fall back to
-    # the current directory so the entry also runs standalone.
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or ".")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(excuse() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
